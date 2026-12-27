@@ -11,7 +11,7 @@ h3 { font-size:18px; font-weight:700; }
 a { color:var(--pembe); text-underline-offset:3px; }
 :focus-visible { outline:3px solid var(--pembe); outline-offset:2px; }
 h2[tabindex]:focus, h1[tabindex]:focus { outline:none; }
-.ust { background:var(--lacivert); padding:14px max(20px,calc((100vw - 1080px)/2)); }
+.ust { background:var(--lacivert); padding:14px max(20px,calc((100vw - 1040px)/2)); }
 .logo { color:#fff; font-size:23px; font-weight:800; letter-spacing:-.04em; text-decoration:none; }
 .logo span { color:#ff5c9a; }
 main { max-width:1080px; margin:0 auto; padding:clamp(28px,5vw,64px) 20px 72px; }
@@ -57,6 +57,7 @@ input[aria-invalid=true] { border-color:var(--pembe); border-width:2px; }
 .gorunen li { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--cizgi); }
 .gorunen b { color:var(--yesil); }
 .gorunen span.yok { color:var(--yazi2); }
+.kart > p + .fikir { margin-top:16px; }
 .fikir { padding:16px 0; border-top:1px solid var(--cizgi); }
 .fikir .yer { font-size:14px; color:var(--yazi2); }
 .fikir p { margin-top:6px; }
