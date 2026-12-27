@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI videoya ihtiyacın var mı? Ücretsiz test et | Seekerz</title>
+<meta name="description" content="Ürününün, web sitenin ya da reklamlarının AI videoya ihtiyacı var mı? Linkini gir, dürüst cevabı ücretsiz öğren.">
+<meta property="og:title" content="AI videoya ihtiyacın var mı? Ücretsiz test et">
+<meta property="og:description" content="Linkini gir, ürününe uygun mu değil mi dürüstçe söyleyelim.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="ust"><a class="logo" href="https://www.seekerz.app/">seeker<span>z</span></a></header>
+
+<main>
+  <section id="ekran-form" class="iki">
+    <div class="giris">
+      <h1>Ürününün, web sitenin ya da reklamlarının AI videoya ihtiyacı var mı?</h1>
+      <p class="buyuk">Gel, ücretsiz test et. Linkini gir, siteni okuyup beş soruda puanlayalım. Gerek yoksa onu da açıkça söyleriz.</p>
+      <ol class="sorular">
+        <li>Ürünün videoyla daha iyi anlaşılıyor mu?</li>
+        <li>Müşterin seni video izlerken keşfeder mi?</li>
+        <li>Şu an video eksiğin var mı?</li>
+        <li>Yapay görüntü bu işe uygun mu, gerçek çekim mi gerekir?</li>
+        <li>Videodan gelen kişi sitende kolayca karar verebilir mi?</li>
+      </ol>
+      <button id="ornek" class="link" type="button">Örnek sonucu gör</button>
+    </div>
+
+    <form id="form" class="kart" novalidate>
+      <div class="alan">
+        <label for="website">Web sitenin ya da ürününün linki</label>
+        <input id="website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="markan.com" aria-describedby="hata">
+      </div>
+      <div class="alan">
+        <label for="name">Adın</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="hata">
+      </div>
+      <div class="alan">
+        <label for="email">E-posta adresin</label>
+        <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" maxlength="254" aria-describedby="hata">
+      </div>
+      <label class="onay">
+        <input id="consent" type="checkbox">
+        <span>Seekerz'dan AI video fikirleri, duyurular ve teklifler içeren e-postalar almak istiyorum. (İsteğe bağlı)</span>
+      </label>
+      <p id="hata" class="hata" role="alert" hidden></p>
+      <button class="dugme" type="submit">Ücretsiz test et</button>
+      <p class="kucuk">Adını, e-postanı ve linkini bu testi yapmak için kaydediyoruz. Yapay zekaya yalnızca linkin gider. <a id="kvkk" href="https://www.seekerz.app/kvkk">KVKK metni</a></p>
+    </form>
+  </section>
+
+  <section id="ekran-bekle" class="bekle" hidden aria-live="polite">
+    <div class="donen" aria-hidden="true"></div>
+    <h2 tabindex="-1">Siteni okuyoruz</h2>
+    <p>Bu bir iki dakika sürebilir. Sayfayı kapatma.</p>
+  </section>
+
+  <section id="ekran-sonuc" class="sonuc" hidden></section>
+</main>
+
+<noscript><p class="kart">Bu testin çalışması için tarayıcında JavaScript açık olmalı.</p></noscript>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

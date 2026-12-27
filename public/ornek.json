@@ -1,0 +1,24 @@
+{
+  "id": "ornek",
+  "result": {
+    "marka": "Kuzine Seramik (örnek marka)",
+    "ozet": "Elde şekillendirilmiş kupa ve tabak satan küçük bir atölye. Sitede temiz fotoğraflar var, ama ürünün nasıl yapıldığını ya da elde nasıl durduğunu gösteren bir video görmedik.",
+    "score": 65,
+    "verdict": "belki",
+    "criteria": [
+      { "key": "anlatim", "puan": 3, "not": "Sırın dokusu ve kupanın elde duruşu hareketli görüntüde fotoğraftan çok daha iyi anlaşılır." },
+      { "key": "kitle", "puan": 4, "not": "Ev ve sofra ürünleri Reels ve TikTok'ta gezinirken keşfedilen ürünler." },
+      { "key": "eksik", "puan": 3, "not": "Açtığımız üç sayfada video görmedik." },
+      { "key": "yapaya_uygunluk", "puan": 1, "not": "El yapımı bir ürünün gerçek hali gösterilmeli. Yapay görüntü yalnızca giriş ve geçişlerde uygun." },
+      { "key": "hazirlik", "puan": 2, "not": "Fiyatlar açık, ama kargo süresi ancak ödeme sayfasında görünüyor." }
+    ],
+    "gorunen": { "site_videosu": "gormedim", "instagram": "var", "tiktok": "gormedim", "youtube": "gormedim" },
+    "format": "Animasyonlu anlatım",
+    "format_neden": "Gerçek ürün fotoğraflarını hareketlendirir, ürünün kendisini yapay olarak yeniden çizmez.",
+    "fikirler": [
+      { "baslik": "Çamurdan sofraya", "platform": "TikTok ve Reels", "kanca": "Bu kupa üç hafta önce bir avuç çamurdu.", "sahne": "Çamurun kupaya dönüşmesi kısa bir animasyonla anlatılır. Son karede ürünün gerçek fotoğrafı durur." },
+      { "baslik": "Hangi kupa sensin?", "platform": "Meta reklamı", "kanca": "Sabah kahven için hangisini seçerdin?", "sahne": "Üç gerçek kupa fotoğrafı sırayla canlanır, her birinin yanında rengi ve fiyatı yazar. İzleyici siteye seçim yapmaya gelir." }
+    ],
+    "once_bunu_yap": "Kargo süresini ürün sayfasına yaz. Videodan gelen kişi ödeme sayfasına kadar aramak zorunda kalmasın."
+  }
+}
