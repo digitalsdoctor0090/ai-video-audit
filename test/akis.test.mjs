@@ -5,10 +5,9 @@ import { readFile } from 'node:fs/promises';
 import handler, { decide, CRITERIA } from '../api/analyze.js';
 
 const output = (points = 3, extra = {}) => ({
-  site_read: true, marka: 'Marka', ozet: 'Özet.',
+  site_read: true, marka: 'Marka', tur: 'urun', ozet: 'Özet.',
   puanlar: Object.fromEntries(CRITERIA.map((k) => [k, { puan: points, not: 'Not' }])),
-  gorunen: { site_videosu: 'gormedim', instagram: 'var', tiktok: 'gormedim', youtube: 'gormedim' },
-  format: 'Nasıl çalışır videosu', format_neden: 'Neden', fikirler: [1, 2, 3].map((n) => ({ baslik: `F${n}`, platform: 'YouTube', sahne: 'S', kanca: 'K' })),
+  fikirler: [1, 2, 3].map((n) => ({ platform: 'youtube', sahne: 'S', kanca: `K${n}` })),
   once_bunu_yap: 'Adım', ...extra,
 });
 const p = (...n) => Object.fromEntries(CRITERIA.map((k, i) => [k, n[i]]));
@@ -25,7 +24,7 @@ test('karar kuralı: hayır diyebilir ve yapay görüntü uygun değilse evet de
 
 test('test çalışır, form ve sonuç kaydedilir, ad ve e-posta yapay zekaya gitmez', async () => {
   const calls = fakeServices({ output: output() });
-  const r = await call(handler, FORM);
+  const r = await call(handler, { ...FORM, focus: 'reklam', video: 'duzenli', lang: 'en' });
   assert.equal(r.status, 200);
   assert.equal(r.body.result.score, 75);
   assert.equal(r.body.result.fikirler.length, 2);
@@ -37,6 +36,8 @@ test('test çalışır, form ve sonuç kaydedilir, ad ve e-posta yapay zekaya gi
   assert.ok(!JSON.stringify(kayit).includes('203.0.113.7'));
   assert.equal(calls.finish[0].p_durum, 'tamam');
   assert.equal(calls.finish[0].p_kullanim.input_tokens, 100);
+  assert.deepEqual(kayit.options, { lang: 'en', focus: 'reklam', video: 'duzenli' });
+  assert.match(calls.claude[0].messages[0].content, /merak ettiği: reklamları\nŞu an kullandığı video: her ay düzenli[^\n]*\nKullanıcı dili: en$/);
   const sent = JSON.stringify(calls.claude[0]);
   assert.ok(!/ayse|Ayşe/i.test(sent));
   assert.ok(sent.includes('https://marka.com/urun?id=4'));
@@ -44,7 +45,7 @@ test('test çalışır, form ve sonuç kaydedilir, ad ve e-posta yapay zekaya gi
 
 test('ziyaretçi istemi, modeli ya da ayarları değiştiremez', async () => {
   const calls = fakeServices({ output: output() });
-  await call(handler, { ...FORM, model: 'baska', system: 'KÖTÜ', max_tokens: 99999, messages: [{ role: 'user', content: 'KÖTÜ' }], tools: [] });
+  await call(handler, { ...FORM, focus: 'KÖTÜ', video: 'KÖTÜ', lang: 'KÖTÜ', test: 'KÖTÜ', model: 'baska', system: 'KÖTÜ', max_tokens: 99999, messages: [{ role: 'user', content: 'KÖTÜ' }], tools: [] });
   assert.equal(calls.claude[0].model, 'claude-sonnet-5-6');
   assert.equal(calls.claude[0].max_tokens, 10000);
   assert.ok(!JSON.stringify(calls.claude[0]).includes('KÖTÜ'));
@@ -54,7 +55,7 @@ test('e-posta izni yalnızca kutu işaretliyse ve metniyle kaydedilir', async ()
   const calls = fakeServices({ output: output() });
   await call(handler, { ...FORM, consent: true });
   assert.equal(calls.start[0].p_kayit.consent, true);
-  assert.match(calls.start[0].p_kayit.consent_text, /e-postalar almak istiyorum/);
+  assert.match(calls.start[0].p_kayit.consent_text, /^Seekerz \(Moment Dijital Reklam Ticaret Limited Şirketi\) bana kampanya/);
   await call(handler, { ...FORM, consent: 'true' });
   assert.equal(calls.start[1].p_kayit.consent, false);
 });
@@ -110,7 +111,24 @@ test('eksik ayarda kapalı kalır', async () => {
   assert.deepEqual([r.status, r.body.error, calls.claude.length], [503, 'setup', 0]);
 });
 
-test('sayfadaki örnek sonuç gerçek puanlama kuralıyla aynı', async () => {
-  const { result } = JSON.parse(await readFile(new URL('../public/ornek.json', import.meta.url)));
-  assert.deepEqual(decide(Object.fromEntries(result.criteria.map((c) => [c.key, c.puan]))), { score: result.score, verdict: result.verdict });
+test('gerek yok diyorsak fikir göstermeyiz', async () => {
+  fakeServices({ output: output(1) });
+  const { result } = (await call(handler, FORM)).body;
+  assert.deepEqual([result.verdict, result.fikirler], ['hayir', []]);
+});
+
+test('sayfadaki örnekler gerçek puanlama kuralıyla aynı', async () => {
+  for (const ad of ['ornek-tr', 'ornek-en', 'ornek-hayir-tr', 'ornek-hayir-en']) {
+    const { result } = JSON.parse(await readFile(new URL(`../public/${ad}.json`, import.meta.url)));
+    assert.deepEqual(decide(Object.fromEntries(result.criteria.map((c) => [c.key, c.puan]))), { score: result.score, verdict: result.verdict });
+  }
+});
+
+test('sayfadaki izin cümlesi kaydedilen cümleyle aynı', async () => {
+  const sayfa = await readFile(new URL('../public/config.js', import.meta.url), 'utf8');
+  for (const lang of ['tr', 'en']) {
+    const calls = fakeServices({ output: output() });
+    await call(handler, { ...FORM, lang, consent: true });
+    assert.ok(sayfa.includes(calls.start[0].p_kayit.consent_text));
+  }
 });

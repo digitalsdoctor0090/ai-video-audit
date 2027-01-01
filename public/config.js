@@ -1,10 +1,9 @@
-// Linkler ve metinler tek yerde. Fiyat ya da adres değişince yalnızca burayı değiştir.
+// Linkler ve izin cümlesi tek yerde. İzin cümlesi sitedeki formun cümlesiyle aynıdır (api/analyze.js de bunu kaydeder), değişirse ikisi birlikte değişir.
 window.AYAR = {
-  seekerzIlan: 'https://www.seekerz.app/sign-up?role=brand',
-  scriptAraci: 'https://ai-video-brief-zeta.vercel.app/', // alt adres açılınca: https://script.seekerz.app/
   kvkk: 'https://www.seekerz.app/kvkk',
-
-  // Ücretli detaylı rapor hazır olunca doldur; boşken sayfada hiç görünmez.
-  // { baslik: '', metin: '', buton: '', link: '' }  Linke ?basvuru=<kayıt numarası> eklenir.
-  detayliRapor: null,
+  senaryo: 'https://script.seekerz.app/',
+  izin: {
+    tr: 'Seekerz (Moment Dijital Reklam Ticaret Limited Şirketi) bana kampanya ve yenilik haberlerini e-postayla göndersin. İstemezsen boş bırak.',
+    en: 'Seekerz (Moment Dijital Reklam Ticaret Limited Şirketi) can send me news and offers by email. Leave it empty if you’d rather not.',
+  },
 };

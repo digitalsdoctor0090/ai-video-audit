@@ -1,0 +1,39 @@
+{
+  "id": "ornek",
+  "result": {
+    "marka": "Örnek Müşavirlik",
+    "tur": "hizmet",
+    "ozet": "Örnek Müşavirlik, esnafa hizmet veren bir muhasebe ofisi. Siten işini zaten açıkça anlatıyor.",
+    "score": 40,
+    "verdict": "hayir",
+    "criteria": [
+      {
+        "key": "anlatim",
+        "puan": 1,
+        "not": "Hizmet listesi yazıyla zaten açık."
+      },
+      {
+        "key": "kitle",
+        "puan": 1,
+        "not": "Müşteri çoğunlukla tavsiyeyle ve aramayla geliyor."
+      },
+      {
+        "key": "eksik",
+        "puan": 2,
+        "not": "Video görmedik, ama eksikliği satışı durdurmuyor."
+      },
+      {
+        "key": "yapaya_uygunluk",
+        "puan": 1,
+        "not": "Burada güveni gerçek kişi verir, yapay görüntü vermez."
+      },
+      {
+        "key": "hazirlik",
+        "puan": 3,
+        "not": "Telefon ve adres kolay bulunuyor."
+      }
+    ],
+    "fikirler": [],
+    "once_bunu_yap": "Google’daki işletme kaydına çalışma saatlerini ve gerçek ofis fotoğraflarını ekle. Seni arayan kişi önce oraya bakıyor."
+  }
+}

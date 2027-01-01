@@ -1,0 +1,50 @@
+{
+  "id": "ornek",
+  "result": {
+    "marka": "Sample Flask",
+    "tur": "urun",
+    "ozet": "Sample Flask is a site with one product. The photos are clean, but nothing shows that the flask keeps drinks hot.",
+    "score": 80,
+    "verdict": "evet",
+    "criteria": [
+      {
+        "key": "anlatim",
+        "puan": 3,
+        "not": "Photos can’t show that the lid doesn’t leak or that coffee stays hot."
+      },
+      {
+        "key": "kitle",
+        "puan": 4,
+        "not": "A flask is something people see while scrolling and buy."
+      },
+      {
+        "key": "eksik",
+        "puan": 4,
+        "not": "We saw no video on the three pages we opened. You said you have none too."
+      },
+      {
+        "key": "yapaya_uygunluk",
+        "puan": 2,
+        "not": "Good for the setting and the story. The product itself should come from real photos."
+      },
+      {
+        "key": "hazirlik",
+        "puan": 3,
+        "not": "Price and delivery are clear. The warranty is only at the very bottom."
+      }
+    ],
+    "fikirler": [
+      {
+        "kanca": "Which meeting does your coffee go cold in?",
+        "sahne": "The clock turns from seven to noon, the lid opens and steam still rises.",
+        "platform": "tiktok"
+      },
+      {
+        "kanca": "Don’t buy your dad a fifth shirt.",
+        "sahne": "A gift box opens and there’s a flask inside instead of a shirt.",
+        "platform": "meta"
+      }
+    ],
+    "once_bunu_yap": "Move the warranty under the product photo. People who come from a video don’t scroll to the bottom."
+  }
+}
