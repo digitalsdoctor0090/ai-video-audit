@@ -1,0 +1,39 @@
+{
+  "id": "ornek",
+  "result": {
+    "marka": "Sample Accounting",
+    "tur": "hizmet",
+    "ozet": "Sample Accounting is an office that works for small shops. Your site already explains the work clearly.",
+    "score": 40,
+    "verdict": "hayir",
+    "criteria": [
+      {
+        "key": "anlatim",
+        "puan": 1,
+        "not": "The list of services is already clear in text."
+      },
+      {
+        "key": "kitle",
+        "puan": 1,
+        "not": "Most clients come through word of mouth and search."
+      },
+      {
+        "key": "eksik",
+        "puan": 2,
+        "not": "We saw no video, but that isn’t stopping sales."
+      },
+      {
+        "key": "yapaya_uygunluk",
+        "puan": 1,
+        "not": "Here a real person builds trust. AI footage doesn’t."
+      },
+      {
+        "key": "hazirlik",
+        "puan": 3,
+        "not": "Phone and address are easy to find."
+      }
+    ],
+    "fikirler": [],
+    "once_bunu_yap": "Add your opening hours and real office photos to your Google business profile. People who search for you look there first."
+  }
+}

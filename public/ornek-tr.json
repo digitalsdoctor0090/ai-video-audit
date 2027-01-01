@@ -1,0 +1,50 @@
+{
+  "id": "ornek",
+  "result": {
+    "marka": "Örnek Termos",
+    "tur": "urun",
+    "ozet": "Örnek Termos, tek ürünü olan bir site. Fotoğraflar temiz ama termosun sıcak tuttuğunu gösteren bir şey yok.",
+    "score": 80,
+    "verdict": "evet",
+    "criteria": [
+      {
+        "key": "anlatim",
+        "puan": 3,
+        "not": "Kapağın sızdırmaması ve kahvenin sıcak kalması fotoğrafta görünmüyor."
+      },
+      {
+        "key": "kitle",
+        "puan": 4,
+        "not": "Termos, akışta gezerken görülüp alınan bir ürün."
+      },
+      {
+        "key": "eksik",
+        "puan": 4,
+        "not": "Açtığımız üç sayfada video görmedik. Sen de hiç yok dedin."
+      },
+      {
+        "key": "yapaya_uygunluk",
+        "puan": 2,
+        "not": "Ortam ve hikaye için uygun. Ürünün kendisi gerçek fotoğraftan gelmeli."
+      },
+      {
+        "key": "hazirlik",
+        "puan": 3,
+        "not": "Fiyat ve kargo açık. Garanti süresi yalnız en altta yazıyor."
+      }
+    ],
+    "fikirler": [
+      {
+        "kanca": "Kahven kaçıncı toplantıda soğuyor?",
+        "sahne": "Saat sabah yediden öğlene döner, termosun kapağı açılır, buhar hâlâ çıkar.",
+        "platform": "tiktok"
+      },
+      {
+        "kanca": "Babana beşinci gömleği alma.",
+        "sahne": "Hediye paketi açılır, içinden gömlek yerine termos çıkar.",
+        "platform": "meta"
+      }
+    ],
+    "once_bunu_yap": "Garanti süresini ürün fotoğrafının altına taşı. Videodan gelen kişi en alta inmez."
+  }
+}
